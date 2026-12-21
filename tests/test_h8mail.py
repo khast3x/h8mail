@@ -117,3 +117,13 @@ class TestH8mail(unittest.TestCase):
         print_test_banner("URL-MESSY")
         user_args_lb = run.parse_args(["-u", "https://raw.githubusercontent.com/khast3x/h8mail/master/tests/test_email.txt"])
         run.h8mail(user_args_lb)
+
+    def test_004_fetch_urls_splits_on_spaces(self):
+        """URLs separated by spaces must be returned individually"""
+        from h8mail.utils.url import fetch_urls
+
+        self.assertEqual(
+            fetch_urls("see https://example.com/x and http://test.org"),
+            ["https://example.com/x", "http://test.org"],
+        )
+        self.assertIsNone(fetch_urls("no url here"))

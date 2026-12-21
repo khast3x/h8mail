@@ -16,7 +16,7 @@ def fetch_urls(target):
     """
     # https://www.geeksforgeeks.org/python-check-url-string/
     e = re.findall(
-        "http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\(\), ]|(?:%[0-9a-fA-F][0-9a-fA-F]))+",
+        r"http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\(\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+",
         target,
     )
     if e:
